@@ -1,0 +1,11 @@
+name = "codemagic-gitlab-relay"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+CODEMAGIC_APP_ID = "XXXXXXXXXX" # the id in codemagic.io/app/<id>
+
+# Secrets live in Cloudflare, not here:
+#   npx wrangler secret put WEBHOOK_SECRET
+#   npx wrangler secret put GITLAB_TOKEN
+#   npx wrangler secret put CODEMAGIC_TOKEN

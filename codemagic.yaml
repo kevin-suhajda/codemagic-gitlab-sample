@@ -1,0 +1,24 @@
+workflows:
+  gitlab-runner-mac:
+    name: GitLab runner (Mac)
+    instance_type: mac_mini_m4
+    max_build_duration: 120
+    environment:
+      groups:
+        - gitlab_runner # GITLAB_RUNNER_TOKEN = glrt-... (secure)
+      xcode: latest
+    scripts:
+      - name: Run one GitLab job
+        script: |
+          curl -fsSL -o gitlab-runner \
+            https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-darwin-arm64
+          chmod +x gitlab-runner
+          ./gitlab-runner --version
+          ./gitlab-runner run-single \
+            --url https://gitlab.com \
+            --token "$GITLAB_RUNNER_TOKEN" \
+            --executor shell \
+            --max-builds 1 \
+            --wait-timeout 300 \
+            --builds-dir "$HOME/gitlab-builds" \
+            --cache-dir "$HOME/gitlab-cache"
